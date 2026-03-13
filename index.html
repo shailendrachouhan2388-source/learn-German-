@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch Lernen – Learn German from Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1117;
+  --surface: #161b27;
+  --surface2: #1e2535;
+  --border: #2a3147;
+  --gold: #f5c842;
+  --blue: #4a9eff;
+  --green: #3ecf8e;
+  --red: #ff6b6b;
+  --purple: #a78bfa;
+  --orange: #fb923c;
+  --text: #e8eaf0;
+  --muted: #7a8099;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0e1117 0%, #1a1f35 40%, #0d1b2a 100%);
+  padding: 48px 20px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(74,158,255,0.08) 0%, transparent 60%),
+              radial-gradient(circle at 70% 30%, rgba(245,200,66,0.08) 0%, transparent 60%);
+}
+
+.hero-flag { font-size: 64px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.hero p { color: var(--muted); margin-top: 10px; font-size: 1.05rem; }
+
+.level-badges { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.badge {
+  padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.badge.beginner { background: rgba(62,207,142,0.15); color: var(--green); border: 1px solid rgba(62,207,142,0.3); }
+.badge.nptel { background: rgba(245,200,66,0.15); color: var(--gold); border: 1px solid rgba(245,200,66,0.3); }
+.badge.audio { background: rgba(74,158,255,0.15); color: var(--blue); border: 1px solid rgba(74,158,255,0.3); }
+
+/* NAV TABS */
+.nav-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-wrap::-webkit-scrollbar { display: none; }
+
+.nav-tabs {
+  display: flex;
+  min-width: max-content;
+  padding: 0 12px;
+}
+
+.tab-btn {
+  background: none; border: none; color: var(--muted);
+  padding: 16px 18px; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* MAIN */
+.main { max-width: 960px; margin: 0 auto; padding: 32px 16px 60px; }
+
+.section { display: none; animation: slideUp 0.35s ease; }
+.section.active { display: block; }
+
+@keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION HEADERS */
+.sec-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.9rem; font-weight: 800;
+  color: var(--gold); margin-bottom: 6px;
+}
+.sec-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.card.g { border-top: 3px solid var(--green); }
+.card.b { border-top: 3px solid var(--blue); }
+.card.y { border-top: 3px solid var(--gold); }
+.card.r { border-top: 3px solid var(--red); }
+.card.p { border-top: 3px solid var(--purple); }
+.card.o { border-top: 3px solid var(--orange); }
+
+/* AUDIO WORD CARDS */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.word-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.word-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,158,255,0.15); }
+.word-card.playing { border-color: var(--green); background: rgba(62,207,142,0.08); }
+
+.word-card .de {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--gold); display: block;
+}
+.word-card .en { font-size: 0.78rem; color: var(--muted); margin-top: 2px; display: block; }
+.word-card .pronun { font-size: 0.72rem; color: var(--blue); margin-top: 4px; display: block; font-style: italic; }
+
+.speak-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(74,158,255,0.15);
+  border: none; border-radius: 50%;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--blue); font-size: 14px;
+  transition: all 0.2s;
+}
+.speak-btn:hover { background: var(--blue); color: white; }
+
+/* PHRASE ROWS */
+.phrase-list { display: flex; flex-direction: column; gap: 10px; }
+
+.phrase-row {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.phrase-row:hover { border-color: var(--gold); }
+.phrase-row.playing { border-color: var(--green); background: rgba(62,207,142,0.06); }
+
+.phrase-row .play-icon {
+  min-width: 36px; height: 36px;
+  background: rgba(245,200,66,0.15);
+  border-radius: 50%; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.2s;
+  border: 1px solid rgba(245,200,66,0.3);
+}
+
+.phrase-row:hover .play-icon,
+.phrase-row.playing .play-icon { background: var(--gold); }
+
+.phrase-row .de-text {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.05rem; font-weight: 700; color: var(--text);
+}
+.phrase-row .en-text { font-size: 0.82rem; color: var(--muted); }
+.phrase-row .phonetic { font-size: 0.78rem; color: var(--blue); font-style: italic; }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; }
+th { background: rgba(74,158,255,0.1); color: var(--blue); padding: 10px 14px; text-align:left; font-size:0.85rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size:0.9rem; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.td-de { color: var(--gold); font-weight: 600; font-family: 'Baloo 2', cursive; font-size: 1rem; }
+.td-phonetic { color: var(--blue); font-style: italic; font-size: 0.82rem; }
+.td-en { color: #9fb3cc; }
+
+/* SPEAK ALL BTN */
+.speak-all-btn {
+  background: linear-gradient(135deg, var(--blue), #6366f1);
+  color: white; border: none; border-radius: 10px;
+  padding: 10px 20px; cursor: pointer; font-family: 'Nunito', sans-serif;
+  font-weight: 700; font-size: 0.9rem; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.speak-all-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* TIP BOX */
+.tip {
+  background: rgba(62,207,142,0.08);
+  border: 1px solid rgba(62,207,142,0.25);
+  border-radius: 10px; padding: 14px 18px;
+  font-size: 0.88rem; color: #7de8b8; margin: 14px 0;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.tip::before { content: "💡"; font-size: 1rem; flex-shrink:0; }
+
+.warn {
+  background: rgba(251,146,60,0.08);
+  border: 1px solid rgba(251,146,60,0.25);
+  border-radius: 10px; padding: 14px 18px;
+  font-size: 0.88rem; color: #fdc08a; margin: 14px 0;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.warn::before { content: "⚠️"; font-size: 1rem; flex-shrink:0; }
+
+/* ALPHABET */
+.alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+}
+
+.alpha-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 8px;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s;
+}
+
+.alpha-card:hover { border-color: var(--purple); transform: scale(1.05); }
+.alpha-card .letter { font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; color: var(--purple); }
+.alpha-card .sound { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+/* GENDER COLORS */
+.der { color: #60a5fa; } /* blue = masculine */
+.die { color: #f472b6; } /* pink = feminine */
+.das { color: #4ade80; } /* green = neuter */
+
+.gender-legend {
+  display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.gl-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+.gl-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* QUIZ */
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px; margin-bottom: 18px;
+}
+.q-text { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.q-de { color: var(--gold); font-family:'Baloo 2',cursive; font-size: 1.1rem; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 18px; cursor: pointer;
+  transition: all 0.2s; font-size: 0.92rem; display: flex; align-items: center; gap: 10px;
+}
+.opt:hover { border-color: var(--gold); color: var(--gold); }
+.opt.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+.opt.wrong { background: rgba(255,107,107,0.12); border-color: var(--red); color: var(--red); }
+.opt-letter { width: 26px; height: 26px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+
+.score-wrap { background: var(--surface); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+.score-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.score-bar { background: var(--border); border-radius: 20px; height: 8px; overflow: hidden; }
+.score-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius:20px; transition: width 0.5s ease; }
+.score-num { font-family:'Baloo 2',cursive; font-size: 1.4rem; font-weight:800; color: var(--gold); margin-top: 6px; }
+
+.btn {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: #111; border: none; border-radius: 10px;
+  padding: 13px 28px; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+  transition: all 0.2s; margin-top: 12px;
+}
+.btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,200,66,0.3); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:620px){ .grid2{grid-template-columns:1fr;} }
+
+/* PROGRESS ROADMAP */
+.roadmap { display: flex; flex-direction: column; gap: 0; }
+.road-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+}
+.road-item:last-child { border-bottom: none; }
+.road-num {
+  min-width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1rem; flex-shrink: 0;
+  font-family: 'Baloo 2', cursive;
+}
+.road-num.done { background: rgba(62,207,142,0.2); color: var(--green); border: 2px solid var(--green); }
+.road-num.current { background: rgba(245,200,66,0.2); color: var(--gold); border: 2px solid var(--gold); }
+.road-num.upcoming { background: var(--surface2); color: var(--muted); border: 2px solid var(--border); }
+.road-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.road-desc { font-size: 0.85rem; color: var(--muted); }
+
+/* Audio status */
+.audio-status {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--surface); border: 1px solid var(--green);
+  border-radius: 30px; padding: 8px 18px;
+  font-size: 0.82rem; color: var(--green); font-weight: 600;
+  display: none; align-items: center; gap: 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+.audio-status.visible { display: flex; }
+.audio-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-flag">🇩🇪</span>
+  <h1>Deutsch Lernen</h1>
+  <p>Learn German from absolute zero — with audio pronunciation!</p>
+  <div class="level-badges">
+    <span class="badge beginner">🌱 Complete Beginner</span>
+    <span class="badge audio">🔊 Click any word to hear it</span>
+    <span class="badge nptel">📚 NPTEL Week 1–7</span>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="show('roadmap')">🗺️ Start Here</button>
+    <button class="tab-btn" onclick="show('alphabet')">🔤 Alphabet</button>
+    <button class="tab-btn" onclick="show('basics')">👋 Basics</button>
+    <button class="tab-btn" onclick="show('gender')">🏷️ Gender</button>
+    <button class="tab-btn" onclick="show('numbers')">🔢 Numbers</button>
+    <button class="tab-btn" onclick="show('family')">👨‍👩‍👧 Family</button>
+    <button class="tab-btn" onclick="show('verbs')">⚡ Verbs</button>
+    <button class="tab-btn" onclick="show('adjectives')">🎨 Adjectives</button>
+    <button class="tab-btn" onclick="show('pronouns')">🔤 Pronouns</button>
+    <button class="tab-btn" onclick="show('letters')">✉️ Letters</button>
+    <button class="tab-btn" onclick="show('quiz')">🧠 Quiz</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== ROADMAP ===== -->
+<div id="roadmap" class="section active">
+  <div class="sec-title">🗺️ Your Learning Roadmap</div>
+  <div class="sec-sub">Start from Step 1. Each step builds on the previous one.</div>
+
+  <div class="card b">
+    <div class="card-title">🔊 How to use this guide</div>
+    <div class="tip">Click the <strong>▶ play button</strong> or any German word/phrase to hear it spoken aloud. Your browser reads German text using Text-to-Speech!</div>
+    <div class="warn">If audio doesn't work, make sure your volume is on and try Chrome or Edge browser for best results.</div>
+  </div>
+
+  <div class="card g">
+    <div class="card-title">📍 Your Learning Path</div>
+    <div class="roadmap">
+      <div class="road-item">
+        <div class="road-num done">1</div>
+        <div><div class="road-title">🔤 German Alphabet & Pronunciation</div><div class="road-desc">Learn how German letters sound — very different from English! Special letters: ä, ö, ü, ß</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num done">2</div>
+        <div><div class="road-title">👋 Basic Greetings & Introductions</div><div class="road-desc">Hello, goodbye, my name is, where are you from — essential first words</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num done">3</div>
+        <div><div class="road-title">🏷️ Gender of Nouns (der/die/das)</div><div class="road-desc">Every German noun has a gender. This is the most important basic concept.</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num done">4</div>
+        <div><div class="road-title">🔢 Numbers, Dates & Birthdays</div><div class="road-desc">Count to 100, say dates, months, and birthdays</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num done">5</div>
+        <div><div class="road-title">👨‍👩‍👧 Family Vocabulary</div><div class="road-desc">Mother, father, brother, sister, grandparents, aunt, uncle</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num current">6</div>
+        <div><div class="road-title">⚡ Verbs & Conjugation</div><div class="road-desc">Regular verbs, sein/haben, and separable verbs (Week 7 topic)</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num upcoming">7</div>
+        <div><div class="road-title">🎨 Adjectives & Pronouns</div><div class="road-desc">Describing things and possessive pronouns (mein, dein, sein...)</div></div>
+      </div>
+      <div class="road-item">
+        <div class="road-num upcoming">8</div>
+        <div><div class="road-title">✉️ Writing Letters & Invitations</div><div class="road-desc">Formal and informal letter writing — directly from NPTEL Week 7</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card y">
+    <div class="card-title">⚡ Key Differences: German vs English</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Jedes Substantiv hat ein Geschlecht. Der Hund, die Katze, das Kind.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Every noun has a gender!</div><div class="en-text">der (masc) / die (fem) / das (neuter) — must be memorized with every word</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Im Deutschen werden alle Substantive groß geschrieben.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">All nouns are capitalized</div><div class="en-text">der Hund, die Stadt, das Buch — always capital letters for nouns</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Das Verb kommt an das Ende bei trennbaren Verben.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Verb can go to the end!</div><div class="en-text">With separable verbs: "Ich komme mit" — the prefix goes last</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ALPHABET ===== -->
+<div id="alphabet" class="section">
+  <div class="sec-title">🔤 German Alphabet & Sounds</div>
+  <div class="sec-sub">Click any letter to hear how it sounds in German!</div>
+
+  <div class="card p">
+    <div class="card-title">📢 The German Alphabet</div>
+    <button class="speak-all-btn" onclick="speakAlphabet()">▶ Hear full alphabet</button>
+    <div class="alpha-grid" id="alphaGrid"></div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">⚠️ Special German Letters</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('ä, ä wie Äpfel')">
+        <span class="de">Ä / ä</span>
+        <span class="en">like "e" in "bed"</span>
+        <span class="pronun">Äpfel = Apple</span>
+        <button class="speak-btn">🔊</button>
+      </div>
+      <div class="word-card" onclick="speak('ö, ö wie Öl')">
+        <span class="de">Ö / ö</span>
+        <span class="en">like "u" in "burn"</span>
+        <span class="pronun">Öl = Oil</span>
+        <button class="speak-btn">🔊</button>
+      </div>
+      <div class="word-card" onclick="speak('ü, ü wie über')">
+        <span class="de">Ü / ü</span>
+        <span class="en">like "ee" with round lips</span>
+        <span class="pronun">über = over</span>
+        <button class="speak-btn">🔊</button>
+      </div>
+      <div class="word-card" onclick="speak('ß, ß wie Straße')">
+        <span class="de">ß</span>
+        <span class="en">sharp "ss" sound</span>
+        <span class="pronun">Straße = Street</span>
+        <button class="speak-btn">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">🗣️ Pronunciation Tips</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('W in Deutsch klingt wie ein englisches V. Wasser, Welt, Wien.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">"W" sounds like English "V"</div><div class="en-text">Wasser (water), Welt (world)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('V in Deutsch klingt meistens wie F. Vater, Vogel, viel.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">"V" sounds like English "F"</div><div class="en-text">Vater (father), viel (much)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('J in Deutsch klingt wie englisches Y. Ja, Jahr, jung.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">"J" sounds like English "Y"</div><div class="en-text">Ja (yes), Jahr (year)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Z in Deutsch klingt wie TS. Zehn, Zeit, zusammen.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">"Z" sounds like "TS"</div><div class="en-text">Zehn (ten), Zeit (time)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('CH in Deutsch klingt wie Ich oder Bach.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">"CH" — two sounds</div><div class="en-text">soft: ich, mich | hard: Bach, Buch</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BASICS ===== -->
+<div id="basics" class="section">
+  <div class="sec-title">👋 Basic Greetings</div>
+  <div class="sec-sub">Click any phrase to hear the correct German pronunciation!</div>
+
+  <div class="card g">
+    <div class="card-title">🌅 Greetings by Time of Day</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Guten Morgen')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Guten Morgen</div><div class="en-text">Good morning (before 12pm)</div><div class="phonetic">GOO-ten MOR-gen</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Guten Tag')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Guten Tag</div><div class="en-text">Good day (formal, daytime)</div><div class="phonetic">GOO-ten TAHK</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Guten Abend')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Guten Abend</div><div class="en-text">Good evening</div><div class="phonetic">GOO-ten AH-bent</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Hallo')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Hallo!</div><div class="en-text">Hi! (casual, anytime)</div><div class="phonetic">HAL-oh</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Tschüss')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Tschüss!</div><div class="en-text">Bye! (casual)</div><div class="phonetic">CHÜSS</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Auf Wiedersehen')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Auf Wiedersehen</div><div class="en-text">Goodbye (formal)</div><div class="phonetic">owf VEE-der-zay-en</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">👤 Introducing Yourself</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Ich heiße Priya')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Ich heiße [Name]</div><div class="en-text">My name is... (most common)</div><div class="phonetic">ikh HY-suh</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Mein Name ist Priya')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Mein Name ist [Name]</div><div class="en-text">My name is... (alternative)</div><div class="phonetic">mine NAH-muh ist</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Wie heißt du?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Wie heißt du?</div><div class="en-text">What's your name? (to a friend)</div><div class="phonetic">vee HYEST doo</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Wie heißen Sie?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Wie heißen Sie?</div><div class="en-text">What's your name? (formal)</div><div class="phonetic">vee HY-sen zee</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Ich komme aus Indien')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Ich komme aus Indien</div><div class="en-text">I come from India</div><div class="phonetic">ikh KOM-muh ows IN-dee-en</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Ich wohne in Bhopal')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Ich wohne in Bhopal</div><div class="en-text">I live in Bhopal</div><div class="phonetic">ikh VOH-nuh in Bhopal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card y">
+    <div class="card-title">💬 How are you?</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Wie geht es dir?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Wie geht es dir?</div><div class="en-text">How are you? (informal)</div><div class="phonetic">vee gayt es deer</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Wie geht es Ihnen?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Wie geht es Ihnen?</div><div class="en-text">How are you? (formal)</div><div class="phonetic">vee gayt es EE-nen</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Gut, danke!')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Gut, danke!</div><div class="en-text">Good, thanks!</div><div class="phonetic">goot DANK-uh</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Sehr gut!')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Sehr gut!</div><div class="en-text">Very good!</div><div class="phonetic">zayr goot</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Es geht.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Es geht.</div><div class="en-text">So-so / It's okay.</div><div class="phonetic">es gayt</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Nicht so gut.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Nicht so gut.</div><div class="en-text">Not so good.</div><div class="phonetic">nikht zo goot</div></div>
+      </div>
+    </div>
+    <div class="tip">Always reply "Und du?" (And you?) to ask back informally, or "Und Ihnen?" formally.</div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">🙏 Polite Words</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('Bitte')"><span class="de">Bitte</span><span class="en">Please / You're welcome</span><span class="pronun">BIT-uh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Danke')"><span class="de">Danke</span><span class="en">Thank you</span><span class="pronun">DANK-uh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Danke schön')"><span class="de">Danke schön</span><span class="en">Thank you very much</span><span class="pronun">DANK-uh shern</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Entschuldigung')"><span class="de">Entschuldigung</span><span class="en">Excuse me / Sorry</span><span class="pronun">ent-SHOOL-di-goong</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Es tut mir leid')"><span class="de">Es tut mir leid</span><span class="en">I am sorry</span><span class="pronun">es toot meer lyte</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Ja')"><span class="de">Ja / Nein</span><span class="en">Yes / No</span><span class="pronun">yah / nine</span><button class="speak-btn">🔊</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GENDER ===== -->
+<div id="gender" class="section">
+  <div class="sec-title">🏷️ Noun Gender (der / die / das)</div>
+  <div class="sec-sub">The most important German concept — every noun has a gender!</div>
+
+  <div class="gender-legend">
+    <div class="gl-item"><div class="gl-dot" style="background:#60a5fa"></div><span class="der">der = masculine</span></div>
+    <div class="gl-item"><div class="gl-dot" style="background:#f472b6"></div><span class="die">die = feminine</span></div>
+    <div class="gl-item"><div class="gl-dot" style="background:#4ade80"></div><span class="das">das = neuter</span></div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">⚠️ Why gender matters</div>
+    <div class="tip">In German, adjectives, pronouns and articles ALL change depending on gender. You MUST learn the article with every new word!</div>
+    <div class="warn">Don't say just "Hund" — say "<span class="der">der</span> Hund". Don't say just "Frau" — say "<span class="die">die</span> Frau".</div>
+  </div>
+
+  <div class="card g">
+    <div class="card-title">📚 Common Words with Gender</div>
+    <table>
+      <tr><th>Article</th><th>German</th><th>Pronunciation</th><th>English</th></tr>
+      <tr><td class="der" onclick="speak('der Hund')" style="cursor:pointer">der</td><td class="td-de" onclick="speak('der Hund')" style="cursor:pointer">Hund 🔊</td><td class="td-phonetic">hoont</td><td class="td-en">dog (masculine)</td></tr>
+      <tr><td class="der" onclick="speak('der Mann')" style="cursor:pointer">der</td><td class="td-de" onclick="speak('der Mann')" style="cursor:pointer">Mann 🔊</td><td class="td-phonetic">man</td><td class="td-en">man (masculine)</td></tr>
+      <tr><td class="der" onclick="speak('der Vater')" style="cursor:pointer">der</td><td class="td-de" onclick="speak('der Vater')" style="cursor:pointer">Vater 🔊</td><td class="td-phonetic">FAH-ter</td><td class="td-en">father</td></tr>
+      <tr><td class="die" onclick="speak('die Frau')" style="cursor:pointer">die</td><td class="td-de" onclick="speak('die Frau')" style="cursor:pointer">Frau 🔊</td><td class="td-phonetic">frow</td><td class="td-en">woman/Mrs (feminine)</td></tr>
+      <tr><td class="die" onclick="speak('die Mutter')" style="cursor:pointer">die</td><td class="td-de" onclick="speak('die Mutter')" style="cursor:pointer">Mutter 🔊</td><td class="td-phonetic">MUT-ter</td><td class="td-en">mother</td></tr>
+      <tr><td class="die" onclick="speak('die Stadt')" style="cursor:pointer">die</td><td class="td-de" onclick="speak('die Stadt')" style="cursor:pointer">Stadt 🔊</td><td class="td-phonetic">shtat</td><td class="td-en">city</td></tr>
+      <tr><td class="das" onclick="speak('das Kind')" style="cursor:pointer">das</td><td class="td-de" onclick="speak('das Kind')" style="cursor:pointer">Kind 🔊</td><td class="td-phonetic">kint</td><td class="td-en">child (neuter)</td></tr>
+      <tr><td class="das" onclick="speak('das Buch')" style="cursor:pointer">das</td><td class="td-de" onclick="speak('das Buch')" style="cursor:pointer">Buch 🔊</td><td class="td-phonetic">bookh</td><td class="td-en">book</td></tr>
+      <tr><td class="das" onclick="speak('das Haus')" style="cursor:pointer">das</td><td class="td-de" onclick="speak('das Haus')" style="cursor:pointer">Haus 🔊</td><td class="td-phonetic">hows</td><td class="td-en">house</td></tr>
+    </table>
+    <div class="tip">Click any row to hear the word!</div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">🧠 Gender Tricks to Remember</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Männliche Personen sind meistens der. Der Mann, der Bruder, der Vater.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Male people → usually "der"</div><div class="en-text">der Mann, der Bruder, der Vater, der Sohn</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Weibliche Personen sind meistens die. Die Frau, die Mutter, die Schwester.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Female people → usually "die"</div><div class="en-text">die Frau, die Mutter, die Schwester, die Tochter</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Wörter die auf chen oder lein enden sind immer das. Das Mädchen, das Fräulein.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Words ending in -chen/-lein → always "das"</div><div class="en-text">das Mädchen (girl!), das Fräulein</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NUMBERS ===== -->
+<div id="numbers" class="section">
+  <div class="sec-title">🔢 Numbers & Dates</div>
+  <div class="sec-sub">Click numbers to hear them!</div>
+
+  <div class="card g">
+    <div class="card-title">1–20 Numbers</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('eins')"><span class="de">1 — eins</span><span class="en">one</span><span class="pronun">ayns</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('zwei')"><span class="de">2 — zwei</span><span class="en">two</span><span class="pronun">tsvay</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('drei')"><span class="de">3 — drei</span><span class="en">three</span><span class="pronun">dry</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('vier')"><span class="de">4 — vier</span><span class="en">four</span><span class="pronun">feer</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('fünf')"><span class="de">5 — fünf</span><span class="en">five</span><span class="pronun">fünf</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('sechs')"><span class="de">6 — sechs</span><span class="en">six</span><span class="pronun">zeks</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('sieben')"><span class="de">7 — sieben</span><span class="en">seven</span><span class="pronun">ZEE-ben</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('acht')"><span class="de">8 — acht</span><span class="en">eight</span><span class="pronun">akht</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('neun')"><span class="de">9 — neun</span><span class="en">nine</span><span class="pronun">noyn</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('zehn')"><span class="de">10 — zehn</span><span class="en">ten</span><span class="pronun">tsayn</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('elf')"><span class="de">11 — elf</span><span class="en">eleven</span><span class="pronun">elf</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('zwölf')"><span class="de">12 — zwölf</span><span class="en">twelve</span><span class="pronun">tsverlf</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('dreizehn')"><span class="de">13 — dreizehn</span><span class="en">thirteen</span><span class="pronun">DRY-tsayn</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('zwanzig')"><span class="de">20 — zwanzig</span><span class="en">twenty</span><span class="pronun">TSVAN-tsikh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('dreißig')"><span class="de">30 — dreißig</span><span class="en">thirty</span><span class="pronun">DRY-sikh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('hundert')"><span class="de">100 — hundert</span><span class="en">hundred</span><span class="pronun">HOON-dert</span><button class="speak-btn">🔊</button></div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">📅 Months</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('Januar')"><span class="de">Januar</span><span class="en">January</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Februar')"><span class="de">Februar</span><span class="en">February</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('März')"><span class="de">März</span><span class="en">March</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('April')"><span class="de">April</span><span class="en">April</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Mai')"><span class="de">Mai</span><span class="en">May</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Juni')"><span class="de">Juni</span><span class="en">June</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Juli')"><span class="de">Juli</span><span class="en">July</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('August')"><span class="de">August</span><span class="en">August</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('September')"><span class="de">September</span><span class="en">September</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Oktober')"><span class="de">Oktober</span><span class="en">October</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('November')"><span class="de">November</span><span class="en">November</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Dezember')"><span class="de">Dezember</span><span class="en">December</span><button class="speak-btn">🔊</button></div>
+    </div>
+  </div>
+
+  <div class="card y">
+    <div class="card-title">🎂 Birthday Sentences</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Wann hast du Geburtstag?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Wann hast du Geburtstag?</div><div class="en-text">When is your birthday?</div><div class="phonetic">van hast doo guh-BOORTZ-tahk</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Ich habe am vierten Juli Geburtstag.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Ich habe am vierten Juli Geburtstag.</div><div class="en-text">My birthday is on July 4th.</div><div class="phonetic">Formula: am + ordinal + month</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Anton hat am neunten Februar Geburtstag.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Anton — am neunten Februar</div><div class="en-text">Anton's birthday is February 9th</div><div class="phonetic">From your NPTEL assignment!</div></div>
+      </div>
+    </div>
+    <div class="tip">Ordinals 2–19: add -ten. Ordinals 20+: add -sten. Special: ersten (1st), dritten (3rd), siebten (7th), achten (8th)</div>
+  </div>
+</div>
+
+<!-- ===== FAMILY ===== -->
+<div id="family" class="section">
+  <div class="sec-title">👨‍👩‍👧 Family Vocabulary</div>
+  <div class="sec-sub">Click to hear each family member!</div>
+
+  <div class="card g">
+    <div class="card-title">👨‍👩‍👧‍👦 Family Members</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('die Mutter')"><span class="de">die Mutter</span><span class="en">mother</span><span class="pronun">MUT-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('der Vater')"><span class="de">der Vater</span><span class="en">father</span><span class="pronun">FAH-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('die Eltern')"><span class="de">die Eltern</span><span class="en">parents</span><span class="pronun">EL-tern</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('der Bruder')"><span class="de">der Bruder</span><span class="en">brother</span><span class="pronun">BROO-der</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('die Schwester')"><span class="de">die Schwester</span><span class="en">sister</span><span class="pronun">SHVES-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('der Sohn')"><span class="de">der Sohn</span><span class="en">son</span><span class="pronun">zohn</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('die Tochter')"><span class="de">die Tochter</span><span class="en">daughter</span><span class="pronun">TOKH-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('der Großvater')"><span class="de">der Großvater</span><span class="en">grandfather</span><span class="pronun">GROHS-fah-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('die Großmutter')"><span class="de">die Großmutter</span><span class="en">grandmother</span><span class="pronun">GROHS-mut-ter</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('der Onkel')"><span class="de">der Onkel</span><span class="en">uncle</span><span class="pronun">ONK-el</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('die Tante')"><span class="de">die Tante</span><span class="en">aunt</span><span class="pronun">TAN-tuh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('das Baby')"><span class="de">das Baby</span><span class="en">baby</span><span class="pronun">BAY-bee</span><button class="speak-btn">🔊</button></div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">🔗 Relationship Logic (from your assignment!)</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Die Mutter von meiner Mutter ist meine Großmutter.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Mutter von Mutter = Großmutter</div><div class="en-text">Mother's mother = Grandmother</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Der Bruder von meiner Mutter ist mein Onkel.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Bruder von Mutter = Onkel</div><div class="en-text">Mother's brother = Uncle</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Die Schwester von meinem Vater ist meine Tante.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Schwester von Vater = Tante</div><div class="en-text">Father's sister = Aunt</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Der Sohn von meinem Vater ist mein Bruder.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">Sohn von Vater = Bruder</div><div class="en-text">Father's son = Brother</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VERBS ===== -->
+<div id="verbs" class="section">
+  <div class="sec-title">⚡ Verbs & Conjugation</div>
+  <div class="sec-sub">How to change verbs for different people</div>
+
+  <div class="card g">
+    <div class="card-title">👤 Personal Pronouns first!</div>
+    <div class="word-grid">
+      <div class="word-card" onclick="speak('ich')"><span class="de">ich</span><span class="en">I</span><span class="pronun">ikh</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('du')"><span class="de">du</span><span class="en">you (informal)</span><span class="pronun">doo</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('er')"><span class="de">er</span><span class="en">he</span><span class="pronun">air</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('sie')"><span class="de">sie</span><span class="en">she / they</span><span class="pronun">zee</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('es')"><span class="de">es</span><span class="en">it</span><span class="pronun">es</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('wir')"><span class="de">wir</span><span class="en">we</span><span class="pronun">veer</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('ihr')"><span class="de">ihr</span><span class="en">you all (informal)</span><span class="pronun">eer</span><button class="speak-btn">🔊</button></div>
+      <div class="word-card" onclick="speak('Sie')"><span class="de">Sie</span><span class="en">You (formal)</span><span class="pronun">zee</span><button class="speak-btn">🔊</button></div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="card-title">📋 Conjugation Table — kommen (to come)</div>
+    <button class="speak-all-btn" onclick="speakConjugation()">▶ Hear all forms</button>
+    <table>
+      <tr><th>Pronoun</th><th>kommen</th><th>heißen</th><th>sein (to be)</th><th>haben (to have)</th></tr>
+      <tr><td>ich</td><td class="td-de" onclick="speak('ich komme')" style="cursor:pointer">komme 🔊</td><td class="td-de" onclick="speak('ich heiße')" style="cursor:pointer">heiße 🔊</td><td class="td-de" onclick="speak('ich bin')" style="cursor:pointer">bin 🔊</td><td class="td-de" onclick="speak('ich habe')" style="cursor:pointer">habe 🔊</td></tr>
+      <tr><td>du</td><td class="td-de" onclick="speak('du kommst')" style="cursor:pointer">kommst 🔊</td><td class="td-de" onclick="speak('du heißt')" style="cursor:pointer">heißt 🔊</td><td class="td-de" onclick="speak('du bist')" style="cursor:pointer">bist 🔊</td><td class="td-de" onclick="speak('du hast')" style="cursor:pointer">hast 🔊</td></tr>
+      <tr><td>er/sie/es</td><td class="td-de" onclick="speak('er kommt')" style="cursor:pointer">kommt 🔊</td><td class="td-de" onclick="speak('er heißt')" style="cursor:pointer">heißt 🔊</td><td class="td-de" onclick="speak('er ist')" style="cursor:pointer">ist 🔊</td><td class="td-de" onclick="speak('er hat')" style="cursor:pointer">hat 🔊</td></tr>
+      <tr><td>wir</td><td class="td-de" onclick="speak('wir kommen')" style="cursor:pointer">kommen 🔊</td><td class="td-de" onclick="speak('wir heißen')" style="cursor:pointer">heißen 🔊</td><td class="td-de" onclick="speak('wir sind')" style="cursor:pointer">sind 🔊</td><td class="td-de" onclick="speak('wir haben')" style="cursor:pointer">haben 🔊</td></tr>
+      <tr><td>Sie/sie</td><td class="td-de" onclick="speak('Sie kommen')" style="cursor:pointer">kommen 🔊</td><td class="td-de" onclick="speak('Sie heißen')" style="cursor:pointer">heißen 🔊</td><td class="td-de" onclick="speak('Sie sind')" style="cursor:pointer">sind 🔊</td><td class="td-de" onclick="speak('Sie haben')" style="cursor:pointer">haben 🔊</td></tr>
+    </table>
+    <div class="tip">Click any verb form to hear it!</div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">⚡ Separable Verbs (Trennbare Verben) — Week 7</div>
+    <div class="warn">The prefix jumps to the END of the sentence! This is very important for your NPTEL assignment.</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Die Party fängt um acht Uhr an.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">an·fangen → Die Party fängt um 8 Uhr <strong>an</strong>.</div><div class="en-text">to begin → The party begins at 8. ("an" goes to end!)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Wir laden dich herzlich ein.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">ein·laden → Wir laden dich <strong>ein</strong>.</div><div class="en-text">to invite → We invite you. ("ein" goes to end!)</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Kannst du einen Salat mitbringen?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">mit·bringen → Kannst du Salat <strong>mitbringen</strong>?</div><div class="en-text">to bring along → Can you bring a salad?</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Ich hole dich ab.')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">ab·holen → Ich hole dich <strong>ab</strong>.</div><div class="en-text">to pick up → I pick you up.</div></div>
+      </div>
+      <div class="phrase-row" onclick="speak('Kommst du mit?')">
+        <div class="play-icon">▶</div>
+        <div><div class="de-text">mit·kommen → Kommst du <strong>mit</strong>?</div><div class="en-text">to come along → Are you coming along?</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADJECTIVES ===== -->
+<div id="adjectives" class="section">
+  <div class="sec-title">🎨 Adjectives & Opposites</div>
+  <div class="sec-sub">Describing words — click to hear!</div>
+
+  <div class="card g">
+    <div class="card-title">🔄 Opposite Pairs</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('schön und hässlich')"><div class="play-icon">▶</div><div><div class="de-text">schön ↔ hässlich</div><div class="en-text">beautiful ↔ ugly</div></div></div>
+      <div class="phrase-row" onclick="speak('groß und klein')"><div class="play-icon">▶</div><div><div class="de-text">groß ↔ klein</div><div class="en-text">big/tall ↔ small/short</div></div></div>
+      <div class="phrase-row" onclick="speak('teuer und billig')"><div class="play-icon">▶</div><div><div class="de-text">teuer ↔ billig</div><div class="en-text">expensive ↔ cheap</div></div></div>
+      <div class="phrase-row" onclick="speak('modern und unmodern')"><div class="play-icon">▶</div><div><div class="de-text">modern ↔ unmodern</div><div class="en-text">modern ↔ old-fashioned</div></div></div>
+      <div class="phrase-row" onclick="speak('interessant und langweilig')"><div class="play-icon">▶</div><div><div class="de-text">interessant ↔ langweilig</div><div class="en-text">interesting ↔ boring</div></div></div>
+      <div class="phrase-row" onclick="speak('bequem und unbequem')"><div class="play-icon">▶</div><div><div class="de-text">bequem ↔ unbequem</div><div class="en-text">comfortable ↔ uncomfortable</div></div></div>
+      <div class="phrase-row" onclick="speak('hell und dunkel')"><div class="play-icon">▶</div><div><div class="de-text">hell ↔ dunkel</div><div class="en-text">bright/light ↔ dark</div></div></div>
+      <div class="phrase-row" onclick="speak('gut und schlecht')"><div class="play-icon">▶</div><div><div class="de-text">gut ↔ schlecht</div><div class="en-text">good ↔ bad</div></div></div>
+    </div>
+  </div>
+
+  <div class="card y">
+    <div class="card-title">📝 Adjective Endings</div>
+    <div class="tip">When an adjective comes BEFORE a noun, it gets a special ending based on gender.</div>
+    <table>
+      <tr><th>Gender</th><th>Article + Adjective</th><th>Example</th></tr>
+      <tr><td>Masculine (der)</td><td class="td-de">ein schön<strong>er</strong> Mann</td><td class="td-en">a handsome man</td></tr>
+      <tr><td>Feminine (die)</td><td class="td-de">eine modern<strong>e</strong> Lampe</td><td class="td-en">a modern lamp</td></tr>
+      <tr><td>Neuter (das)</td><td class="td-de">ein interessant<strong>es</strong> Buch</td><td class="td-en">an interesting book</td></tr>
+    </table>
+    <div class="phrase-list" style="margin-top:14px">
+      <div class="phrase-row" onclick="speak('ein schöner Mann')"><div class="play-icon">▶</div><div><div class="de-text">ein schöner Mann</div><div class="en-text">a handsome man (masculine → -er)</div></div></div>
+      <div class="phrase-row" onclick="speak('eine moderne Lampe')"><div class="play-icon">▶</div><div><div class="de-text">eine moderne Lampe</div><div class="en-text">a modern lamp (feminine → -e)</div></div></div>
+      <div class="phrase-row" onclick="speak('ein interessantes Buch')"><div class="play-icon">▶</div><div><div class="de-text">ein interessantes Buch</div><div class="en-text">an interesting book (neuter → -es)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRONOUNS ===== -->
+<div id="pronouns" class="section">
+  <div class="sec-title">🔤 Possessive Pronouns</div>
+  <div class="sec-sub">mein, dein, sein, ihr... — my, your, his, her...</div>
+
+  <div class="card b">
+    <div class="card-title">📊 Complete Possessive Table</div>
+    <div class="tip">The endings change with gender — just like articles!</div>
+    <table>
+      <tr><th>Person</th><th>Masc. (der)</th><th>Fem. (die)</th><th>Neuter (das)</th></tr>
+      <tr onclick="speak('mein, meine, mein')" style="cursor:pointer"><td>ich (my)</td><td class="td-de">mein</td><td class="td-de">meine</td><td class="td-de">mein</td></tr>
+      <tr onclick="speak('dein, deine, dein')" style="cursor:pointer"><td>du (your)</td><td class="td-de">dein</td><td class="td-de">deine</td><td class="td-de">dein</td></tr>
+      <tr onclick="speak('sein, seine, sein')" style="cursor:pointer"><td>er (his)</td><td class="td-de">sein</td><td class="td-de">seine</td><td class="td-de">sein</td></tr>
+      <tr onclick="speak('ihr, ihre, ihr')" style="cursor:pointer"><td>sie (her)</td><td class="td-de">ihr</td><td class="td-de">ihre</td><td class="td-de">ihr</td></tr>
+      <tr onclick="speak('unser, unsere, unser')" style="cursor:pointer"><td>wir (our)</td><td class="td-de">unser</td><td class="td-de">unsere</td><td class="td-de">unser</td></tr>
+      <tr onclick="speak('Ihr, Ihre, Ihr')" style="cursor:pointer"><td>Sie (Your-formal)</td><td class="td-de">Ihr</td><td class="td-de">Ihre</td><td class="td-de">Ihr</td></tr>
+    </table>
+    <div class="tip">Click any row to hear the forms!</div>
+  </div>
+
+  <div class="card y">
+    <div class="card-title">💬 Examples with Audio</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Das ist mein Bruder.')"><div class="play-icon">▶</div><div><div class="de-text">Das ist mein Bruder.</div><div class="en-text">That is my brother. (Bruder = der → mein)</div></div></div>
+      <div class="phrase-row" onclick="speak('Das ist meine Mutter.')"><div class="play-icon">▶</div><div><div class="de-text">Das ist meine Mutter.</div><div class="en-text">That is my mother. (Mutter = die → meine)</div></div></div>
+      <div class="phrase-row" onclick="speak('Ist das dein Hund?')"><div class="play-icon">▶</div><div><div class="de-text">Ist das dein Hund?</div><div class="en-text">Is that your dog? (informal, Hund = der → dein)</div></div></div>
+      <div class="phrase-row" onclick="speak('Ist das Ihr Buch?')"><div class="play-icon">▶</div><div><div class="de-text">Ist das Ihr Buch?</div><div class="en-text">Is that your book? (formal, Buch = das → Ihr)</div></div></div>
+      <div class="phrase-row" onclick="speak('Wo ist seine Kamera?')"><div class="play-icon">▶</div><div><div class="de-text">Wo ist seine Kamera?</div><div class="en-text">Where is his camera? (Kamera = die → seine)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LETTERS ===== -->
+<div id="letters" class="section">
+  <div class="sec-title">✉️ Writing Letters</div>
+  <div class="sec-sub">Formal and informal letter structure — directly from NPTEL Week 7!</div>
+
+  <div class="card g">
+    <div class="card-title">📋 Letter Structure</div>
+    <div class="phrase-list">
+      <div class="phrase-row" onclick="speak('Datum: Bhopal, den fünften März zweitausendsechsundzwanzig')"><div class="play-icon">▶</div><div><div class="de-text">1. Datum (Date)</div><div class="en-text">Bhopal, den 5. März 2026</div></div></div>
+      <div class="phrase-row" onclick="speak('Anrede: Hallo lieber Lennart, oder Sehr geehrte Frau Sharma')"><div class="play-icon">▶</div><div><div class="de-text">2. Anrede (Greeting/Salutation)</div><div class="en-text">Hallo [Name], / Sehr geehrte Frau...</div></div></div>
+      <div class="phrase-row" onclick="speak('Brieftext: Der Hauptteil des Briefes.')"><div class="play-icon">▶</div><div><div class="de-text">3. Brieftext (Body)</div><div class="en-text">Main content of the letter</div></div></div>
+      <div class="phrase-row" onclick="speak('Grußformel: Viele Grüße oder Mit freundlichen Grüßen')"><div class="play-icon">▶</div><div><div class="de-text">4. Grußformel (Closing)</div><div class="en-text">Viele Grüße / Mit freundlichen Grüßen</div></div></div>
+      <div class="phrase-row" onclick="speak('Unterschrift: Ihr Name')"><div class="play-icon">▶</div><div><div class="de-text">5. Unterschrift (Signature)</div><div class="en-text">Your name</div></div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card b">
+      <div class="card-title">😊 Informal (Friends)</div>
+      <div class="phrase-list">
+        <div class="phrase-row" onclick="speak('Hallo Anna,')"><div class="play-icon">▶</div><div><div class="de-text">Hallo [Name],</div></div></div>
+        <div class="phrase-row" onclick="speak('Liebe Anna,')"><div class="play-icon">▶</div><div><div class="de-text">Liebe [Name], (f)</div></div></div>
+        <div class="phrase-row" onclick="speak('Lieber Thomas,')"><div class="play-icon">▶</div><div><div class="de-text">Lieber [Name], (m)</div></div></div>
+        <div class="phrase-row" onclick="speak('Viele Grüße')"><div class="play-icon">▶</div><div><div class="de-text">Viele Grüße ✓</div></div></div>
+        <div class="phrase-row" onclick="speak('Herzliche Grüße')"><div class="play-icon">▶</div><div><div class="de-text">Herzliche Grüße</div></div></div>
+      </div>
+    </div>
+    <div class="card r">
+      <div class="card-title">🎩 Formal (Teacher/Boss)</div>
+      <div class="phrase-list">
+        <div class="phrase-row" onclick="speak('Sehr geehrter Herr Müller,')"><div class="play-icon">▶</div><div><div class="de-text">Sehr geehrter Herr... (m)</div></div></div>
+        <div class="phrase-row" onclick="speak('Sehr geehrte Frau Müller,')"><div class="play-icon">▶</div><div><div class="de-text">Sehr geehrte Frau... (f)</div></div></div>
+        <div class="phrase-row" onclick="speak('Mit freundlichen Grüßen')"><div class="play-icon">▶</div><div><div class="de-text">Mit freundlichen Grüßen ✓</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quiz" class="section">
+  <div class="sec-title">🧠 Practice Quiz</div>
+  <div class="sec-sub">Test everything you've learned! Click the speaker to hear the question.</div>
+
+  <div class="score-wrap">
+    <div class="score-label">Your Score</div>
+    <div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+    <div class="score-num" id="scoreNum">0 / 15</div>
+  </div>
+
+  <div id="quizContainer"></div>
+  <button class="btn" onclick="resetQuiz()">🔄 Restart Quiz</button>
+</div>
+
+</div><!-- end main -->
+
+<div class="audio-status" id="audioStatus">
+  <div class="audio-dot"></div>
+  <span id="audioText">Playing...</span>
+</div>
+
+<script>
+// ============ SPEECH ============
+let currentUtterance = null;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Your browser does not support text-to-speech. Please use Chrome or Edge.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.85;
+  utter.pitch = 1;
+
+  const status = document.getElementById('audioStatus');
+  const audioText = document.getElementById('audioText');
+
+  utter.onstart = () => {
+    status.classList.add('visible');
+    audioText.textContent = text.length > 30 ? text.substring(0,30)+'...' : text;
+  };
+  utter.onend = () => { status.classList.remove('visible'); };
+  utter.onerror = () => { status.classList.remove('visible'); };
+
+  window.speechSynthesis.speak(utter);
+  currentUtterance = utter;
+}
+
+// ============ ALPHABET ============
+const alphabetData = [
+  {l:'A',s:'Ah'},{l:'B',s:'Beh'},{l:'C',s:'Tseh'},{l:'D',s:'Deh'},
+  {l:'E',s:'Eh'},{l:'F',s:'Eff'},{l:'G',s:'Geh'},{l:'H',s:'Hah'},
+  {l:'I',s:'Ih'},{l:'J',s:'Yot'},{l:'K',s:'Kah'},{l:'L',s:'Ell'},
+  {l:'M',s:'Emm'},{l:'N',s:'Enn'},{l:'O',s:'Oh'},{l:'P',s:'Peh'},
+  {l:'Q',s:'Kuh'},{l:'R',s:'Err'},{l:'S',s:'Ess'},{l:'T',s:'Teh'},
+  {l:'U',s:'Uh'},{l:'V',s:'Fau'},{l:'W',s:'Veh'},{l:'X',s:'Iks'},
+  {l:'Y',s:'Üpsilon'},{l:'Z',s:'Tsett'}
+];
+
+function buildAlphabet() {
+  const grid = document.getElementById('alphaGrid');
+  grid.innerHTML = alphabetData.map(a => `
+    <div class="alpha-card" onclick="speak('${a.l}, ${a.l}')">
+      <div class="letter">${a.l}</div>
+      <div class="sound">${a.s}</div>
+    </div>
+  `).join('');
+}
+
+function speakAlphabet() {
+  const letters = alphabetData.map(a => a.l).join(', ');
+  speak(letters);
+}
+
+function speakConjugation() {
+  speak('ich komme, du kommst, er kommt, wir kommen, Sie kommen');
+}
+
+// ============ NAVIGATION ============
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'quiz') renderQuiz();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ============ QUIZ ============
+const questions = [
+  { q: "How do you say 'Good morning' in German?", speak: "Guten Morgen", options: ["Gute Nacht", "Guten Morgen", "Hallo", "Auf Wiedersehen"], ans: 1 },
+  { q: "What does 'Wie heißt du?' mean?", speak: "Wie heißt du?", options: ["How are you?", "Where do you live?", "What is your name?", "How old are you?"], ans: 2 },
+  { q: "Which article goes with 'Mutter' (mother)?", speak: "die Mutter", options: ["der", "die", "das", "den"], ans: 1 },
+  { q: "My mother's mother = meine ___?", speak: "Die Mutter von meiner Mutter ist meine Großmutter", options: ["Tante", "Schwester", "Tochter", "Großmutter"], ans: 3 },
+  { q: "How do you say '9th of February' for a birthday?", speak: "am neunten Februar", options: ["am neunte Februar", "am neunten Februar", "am neun Februar", "am neunter Februar"], ans: 1 },
+  { q: "Ich ___ aus Indien. (kommen)", speak: "Ich komme aus Indien", options: ["kommt", "kommst", "komme", "kommen"], ans: 2 },
+  { q: "In 'Die Party fängt um 8 Uhr an' — which verb is this?", speak: "Die Party fängt um acht Uhr an", options: ["mitkommen", "abholen", "anfangen", "einladen"], ans: 2 },
+  { q: "Das ist ___ Buch. (my — Buch = das, neuter)", speak: "Das ist mein Buch", options: ["meine", "meiner", "mein", "meinen"], ans: 2 },
+  { q: "Formal closing for a German letter:", speak: "Mit freundlichen Grüßen", options: ["Tschüss!", "Viele Grüße", "Hallo!", "Mit freundlichen Grüßen"], ans: 3 },
+  { q: "'Teuer' means expensive. What is its opposite?", speak: "billig", options: ["langweilig", "schön", "billig", "groß"], ans: 2 },
+  { q: "How does 'W' sound in German?", speak: "W klingt wie V, zum Beispiel Wasser", options: ["Like English W", "Like English V", "Like English B", "Like English F"], ans: 1 },
+  { q: "How do you say 'Thank you' in German?", speak: "Danke", options: ["Bitte", "Danke", "Entschuldigung", "Ja"], ans: 1 },
+  { q: "What does 'der Bruder' mean?", speak: "der Bruder", options: ["the father", "the son", "the uncle", "the brother"], ans: 3 },
+  { q: "Formal greeting for a man in a letter:", speak: "Sehr geehrter Herr Müller", options: ["Lieber Herr...", "Hallo Herr...", "Sehr geehrter Herr...", "Sehr geehrte Frau..."], ans: 2 },
+  { q: "How do you say 'You are coming along?' (separable verb)", speak: "Kommst du mit?", options: ["Du mit kommst?", "Kommst du mit?", "Kommt du mit?", "Du kommst mit?"], ans: 1 },
+];
+
+let score = 0;
+
+function renderQuiz() {
+  score = 0;
+  updateScore();
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = questions.map((q, i) => `
+    <div class="quiz-card" id="qc${i}">
+      <div class="q-text" style="display:flex;align-items:center;gap:10px;">
+        <span style="background:rgba(245,200,66,0.15);color:var(--gold);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0">${i+1}</span>
+        <span>${q.q}</span>
+        <button onclick="speak('${q.speak}')" style="background:rgba(74,158,255,0.15);border:1px solid rgba(74,158,255,0.3);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--blue);font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">🔊</button>
+      </div>
+      <div class="options">
+        ${q.options.map((o, j) => `
+          <div class="opt" id="opt${i}_${j}" onclick="answer(${i},${j})">
+            <div class="opt-letter">${['A','B','C','D'][j]}</div>
+            ${o}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function answer(qi, chosen) {
+  const card = document.getElementById('qc' + qi);
+  if (card.dataset.done) return;
+  card.dataset.done = "1";
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o => o.style.cursor = 'default');
+  if (chosen === questions[qi].ans) {
+    opts[chosen].classList.add('correct');
+    score++;
+    speak('Richtig! ' + questions[qi].speak);
+  } else {
+    opts[chosen].classList.add('wrong');
+    opts[questions[qi].ans].classList.add('correct');
+    speak('Falsch. Die richtige Antwort ist: ' + questions[qi].speak);
+  }
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('scoreNum').textContent = score + ' / ' + questions.length;
+  document.getElementById('scoreFill').style.width = (score / questions.length * 100) + '%';
+}
+
+function resetQuiz() { renderQuiz(); }
+
+// INIT
+buildAlphabet();
+</script>
+</body>
+</html>
